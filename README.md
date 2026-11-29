@@ -2,8 +2,14 @@
 
 React + TypeScript frontend (Vite, MUI, TanStack Query) for the warehouse take-home. It talks to a Django REST Framework API.
 
-- **UI repository:** this one. **API repository:** `wms-api` (see its `README.md` for backend setup). _Repo URLs: to be filled in at submission._
-- **Hosted UI / API / login page:** _to be filled in at submission._
+- **UI repository:** https://github.com/Abhi15122/wms-ui (this one)
+- **API repository:** https://github.com/Abhi15122/wms-api (backend setup is in its [README](https://github.com/Abhi15122/wms-api/blob/main/README.md))
+- **Hosted UI and login page:** https://wmsui-one.vercel.app
+- **Hosted API:** https://wms-api-p5rh.onrender.com (health check: `/health/`)
+
+### Hosting
+
+UI on Vercel (static Vite build, `VITE_API_BASE_URL` set to the API). API on a Render free web service (gunicorn, `DJANGO_DEBUG=0`, CORS limited to the UI origin). Database is a free Supabase Postgres reached through the session pooler (IPv4), set as `DATABASE_URL` on Render. Local runs use SQLite. The free Render service sleeps when idle, so the first request after a quiet period can take up to a minute. Supabase free projects pause after about a week of inactivity.
 - Design decisions: [DESIGN.md](DESIGN.md). AI usage: [AI_USAGE.md](AI_USAGE.md).
 
 ## What it does
@@ -59,7 +65,7 @@ Coverage (21 tests): login and navigation per role, access limits in the UI and 
 
 Each test cleans up the pallets it creates (all start with `E2E-`), so the suite can be rerun on the same database.
 
-**Recorded result (29 Nov 2026, local, Windows, Chromium, fresh SQLite seeded with `seed_demo`):** 21 passed, 0 failed, 0 skipped, about 46 s. Run twice back to back with the same result. Not yet run against the hosted deployment.
+**Recorded result (29 Nov 2026, local, Windows, Chromium, fresh SQLite seeded with `seed_demo`):** 21 passed, 0 failed, 0 skipped, about 46 s. Run twice back to back with the same result. Also run twice from fresh clones of the pushed commits (new virtualenv, `npm install`, fresh SQLite, `seed_demo`): 21 passed both times. The suite has not been run against the hosted deployment; the hosted site was checked by hand (sign-in and map).
 
 `npm run build` type-checks and builds. `npm run lint` runs oxlint (warnings only, about Fast Refresh file layout).
 
@@ -68,6 +74,6 @@ Each test cleans up the pallets it creates (all start with `E2E-`), so the suite
 - Free-tier hosting may sleep when idle. The first request can take up to a minute, and the login page says so after 5 seconds.
 - The map refreshes by polling every 3 seconds, not websockets.
 - The login token is kept in `localStorage` and does not expire (see DESIGN.md).
-- The API is only tested against SQLite so far. Postgres support is configured but not yet exercised.
+- The automated suites ran on SQLite. Postgres (the hosted database) was checked by migrating, seeding, and confirming the shelf, pallet-number and quantity constraints reject bad data, but the Playwright suite was not run against it.
 - The production bundle is one 1 MB chunk (310 kB gzipped). Not code-split.
 - Pallets cannot be edited or moved between shelves. Fix a mistake by unloading and loading again.

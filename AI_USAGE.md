@@ -26,5 +26,5 @@ Claude Code (Anthropic) in the Claude desktop app, with Sonnet 5.5 and Opus 5.5 
 
 ## Remaining uncertainty
 
-- Not yet verified against the hosted deployment or on Postgres.
+- The hosted deployment was checked by hand and with unauthenticated requests, not with the Playwright suite. Postgres was verified for migrations, seeding and the database constraints only.
 - I intend to read through every part of the code before any interview. Items I should be able to explain without AI: the partial unique constraints, the unload safety check (`pallet_id`), the token flow, the history query, and the polling and cache invalidation in `hooks.ts`.
