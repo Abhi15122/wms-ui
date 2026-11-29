@@ -87,4 +87,4 @@ Sample history comes from `seed_demo`: a fixed schedule of 14 pallet stays expre
 
 ## Deferred or out of scope
 
-Shuttle movement or battery simulation, editing or moving pallets, token expiry, audit log of admin actions, websockets, code-splitting the bundle, multiple warehouses or shuttles, running the browser suite against Postgres.
+Shuttle movement or battery simulation, editing or moving pallets, token expiry, audit log of admin actions, websockets, code-splitting the bundle, multiple warehouses or shuttles, running the Django unit tests against Postgres.

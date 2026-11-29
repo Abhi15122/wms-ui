@@ -65,7 +65,7 @@ Coverage (21 tests): login and navigation per role, access limits in the UI and 
 
 Each test cleans up the pallets it creates (all start with `E2E-`), so the suite can be rerun on the same database.
 
-**Recorded result (29 Nov 2026, local, Windows, Chromium, fresh SQLite seeded with `seed_demo`):** 21 passed, 0 failed, 0 skipped, about 46 s. Run twice back to back with the same result. Also run twice from fresh clones of the pushed commits (new virtualenv, `npm install`, fresh SQLite, `seed_demo`): 21 passed both times. The suite has not been run against the hosted deployment; the hosted site was checked by hand (sign-in and map).
+**Recorded result (29 Nov 2026, local, Windows, Chromium, fresh SQLite seeded with `seed_demo`):** 21 passed, 0 failed, 0 skipped, about 46 s. Run twice back to back with the same result. Also run twice from fresh clones of the pushed commits (new virtualenv, `npm install`, fresh SQLite, `seed_demo`): 21 passed both times. Also run against the hosted deployment (Vercel UI, Render API, Supabase Postgres) on 30 Nov 2026: 21 passed, 0 failed, 0 skipped, about 5.4 minutes (slower because of network latency and free-tier wake-up). Install Chromium first with `npx playwright install chromium`.
 
 `npm run build` type-checks and builds. `npm run lint` runs oxlint (warnings only, about Fast Refresh file layout).
 
@@ -74,6 +74,6 @@ Each test cleans up the pallets it creates (all start with `E2E-`), so the suite
 - Free-tier hosting may sleep when idle. The first request can take up to a minute, and the login page says so after 5 seconds.
 - The map refreshes by polling every 3 seconds, not websockets.
 - The login token is kept in `localStorage` and does not expire (see DESIGN.md).
-- The automated suites ran on SQLite. Postgres (the hosted database) was checked by migrating, seeding, and confirming the shelf, pallet-number and quantity constraints reject bad data, but the Playwright suite was not run against it.
+- The Django unit tests ran on SQLite only. Postgres (the hosted database) was checked by migrating, seeding and confirming the shelf, pallet-number and quantity constraints reject bad data, and the Playwright suite passed against the hosted Postgres-backed API.
 - The production bundle is one 1 MB chunk (310 kB gzipped). Not code-split.
 - Pallets cannot be edited or moved between shelves. Fix a mistake by unloading and loading again.

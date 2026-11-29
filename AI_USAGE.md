@@ -26,5 +26,5 @@ Claude Code (Anthropic) in the Claude desktop app, with Sonnet 5.5 and Opus 5.5 
 
 ## Remaining uncertainty
 
-- The hosted deployment was checked by hand and with unauthenticated requests, not with the Playwright suite. Postgres was verified for migrations, seeding and the database constraints only.
+- The Django unit tests ran on SQLite only. Postgres was verified for migrations, seeding and the database constraints, and the Playwright suite passed against the hosted deployment (21 of 21, run by me from my own machine).
 - I intend to read through every part of the code before any interview. Items I should be able to explain without AI: the partial unique constraints, the unload safety check (`pallet_id`), the token flow, the history query, and the polling and cache invalidation in `hooks.ts`.
